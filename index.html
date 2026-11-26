@@ -267,10 +267,17 @@ function enter(mode){
   myName=n; ls.set('name',n);
   JP={mode,code,diff:'normal'}; $('err').textContent='در حال اتصال...'; connect();
 }
+function dbg(t){ const e=$('err'); if(e) e.textContent=t; }
 function connect(){
-  ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host);
+  let opened=false;
+  try{ ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host); }catch(x){ dbg('خطا در ساخت اتصال: '+x.message); return; }
+  const myWs=ws;
+  setTimeout(()=>{ if(!opened&&!built&&myWs===ws) dbg('اتصال برقرار نشد (WebSocket). این پیام را برای پشتیبان بفرست: '+location.host+' | '+(navigator.userAgent.slice(0,60))); },8000);
+  ws.addEventListener('open',()=>{ opened=true; });
+  ws.addEventListener('error',()=>dbg('خطای اتصال WebSocket؛ در حال تلاش مجدد...'));
   ws.onopen=()=>ws.send(JSON.stringify({t:'join',id:myId,name:myName,c:myColor,w:+ls.get('w')||0,l:+ls.get('l')||0,...JP}));
-  ws.onmessage=e=>{
+  ws.onmessage=e=>{ try{ onMsg(e); }catch(x){ dbg('خطای برنامه: '+x.message); console.error(x); } };
+  function onMsg(e){
     const m=JSON.parse(e.data);
     if(m.err){ if(built){ leave(); return; } JP=null; ws.onclose=null; ws.close(); $('err').textContent=m.err; return; }
     me=m.me; S=m.S; ls.set('w',S.stats[me][0]); ls.set('l',S.stats[me][1]); dlAt=S.left?Date.now()+S.left*1000:0;
@@ -278,7 +285,7 @@ function connect(){
     if(!built){ $('lobby').hidden=true; $('game').hidden=false; build(); }
     if(m.note){ toast(m.note); if(m.die){ setFace(m.die); if(m.by!=me) animateRoll(); } }
     draw(); chat(m.chat);
-  };
+  }
   ws.onclose=()=>{ if(!JP) return; if(built) $('st1').textContent='ارتباط با سرور قطع شد؛ در حال اتصال مجدد...'; setTimeout(connect,2000); };
 }
 function chat(list){
