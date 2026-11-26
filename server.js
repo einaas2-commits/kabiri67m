@@ -7,7 +7,9 @@ const srv = http.createServer((q, r) => {
   r.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   r.end(html);
 });
+process.on('uncaughtException', e => console.log('ERR', e));
 const wss = new WebSocketServer({ server: srv });
+wss.on('error', e => console.log('WSS ERR', e));
 
 // بازی دو نفره: فقط صندلی‌های ۰ (چپ) و ۲ (راست) فعال‌اند
 const ACT = [0, 2];
@@ -72,6 +74,8 @@ function doMove(R, p, i) {
 }
 
 wss.on('connection', ws => {
+  console.log('ws connected');
+  ws.on('error', e => console.log('WS ERR', e.message));
   let R = null, me = -1;
   const err = t => ws.send(JSON.stringify({ err: t }));
 
@@ -79,6 +83,7 @@ wss.on('connection', ws => {
     let m; try { m = JSON.parse(raw); } catch { return; }
 
     if (m.t == 'join') {
+      console.log('join', m.mode);
       const id = String(m.id).slice(0, 40);
       const name = String(m.name || '').trim().slice(0, 20) || 'عشقم';
       let room = null;
