@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>منچ آنلاین</title>
+<title>منچ عاشقانه 💕</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bs:min(calc(100vw - 12px),72vh,720px)}
@@ -77,51 +77,67 @@ details ul,details ol{padding-right:18px;margin:8px 0;line-height:1.9}
 @keyframes bl{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #22c55e00}50%{transform:scale(1.25);box-shadow:0 0 16px 5px #22c55e}}
 .lnk{background:none;border:0;color:#94a3b8;text-decoration:underline;font:inherit;font-size:12px;cursor:pointer;margin-bottom:6px}
 @media(max-width:480px){h1{font-size:18px;margin:2px 0}#msgs{height:110px}}
+
+body{color:#ffe4e6;background:radial-gradient(900px 500px at 50% -10%,#f43f5e55,transparent),radial-gradient(700px 500px at 100% 100%,#a855f740,transparent),#2a0a1a}
+h1{color:#fecdd3;text-shadow:0 0 14px #f43f5e}
+.card{background:#ffffff14;border-color:#fb718566;box-shadow:0 0 30px #f43f5e33}
+input{background:#3b0f26;border-color:#9f1239}
+.btn{background:linear-gradient(135deg,#f43f5e,#db2777)}.btn:active{background:#be185d}.btn.sec{background:#6b2145}
+#board{background:#fff1f2;box-shadow:0 16px 40px #000a,0 0 30px #f43f5e66}
+.m{background:#5b1a3a}.m.me{background:#be185d}
+#toast{background:#3b0f26f0;border-color:#be185d}
+#win{background:#1a0510dd;text-align:center;line-height:1.8}
+#die{background:linear-gradient(145deg,#fff,#fecdd3)}#die span.d{background:#be123c}
+@keyframes gl{to{box-shadow:0 0 0 3px #f43f5e,0 0 16px #f43f5e}}
+@keyframes pu{to{transform:scale(1.28);box-shadow:0 0 0 4px #2a0a1a,0 0 14px 5px #fff}}
+.pc i::after{content:'♥';width:auto;height:auto;background:none;color:#fff;font-size:calc(var(--bs)/11*.42);line-height:1;transform:rotate(var(--ur,0deg))}
+.hrt{display:flex;align-items:center;justify-content:center;color:#fb7185;font-size:calc(var(--bs)/11*1.9);transform:rotate(var(--ur,0deg));pointer-events:none}
+.pad.hrt{background:#fff1f2;box-shadow:inset 0 2px 6px #f43f5e33}
+.ctr{color:#f43f5e55;font-size:calc(var(--bs)/11*3);pointer-events:none;display:flex;align-items:center;justify-content:center;transform:rotate(var(--ur,0deg))}
+#bar button{color:#ffe4e6}.lnk{color:#fda4af}
+#bar #xb.go{background:#e11d48}#bar #xb.ex{background:#6b2145}
+.fl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.fl span{position:absolute;bottom:-40px;opacity:0;animation:fl linear infinite}
+@keyframes fl{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.45}100%{transform:translateY(-110vh) scale(1.2);opacity:0}}
 </style></head><body>
-<h1>منچ آنلاین</h1>
+<div class="fl" id="fl"></div>
+<h1>منچ عاشقانه 💕</h1>
+<p class="sub" style="margin:0 0 4px">فقط برای من و تو</p>
 
 <div id="lobby" class="card" hidden>
-  <div style="font-size:20px;font-weight:700">ورود به بازی</div>
+  <div style="font-size:20px;font-weight:700">دنیای کوچک ما دو نفر 💞</div>
   <p class="sub" id="ls"></p>
-  <label class="lbl">نام کاربری</label>
-  <input id="nm" placeholder="نام کاربری خود را وارد کنید" maxlength="20">
-  <label class="lbl">انتخاب رنگ</label>
-  <div class="sws" id="sws"></div>
-  <label class="lbl">سطح ربات‌ها</label>
-  <select id="df"><option value="normal">معمولی</option><option value="easy">آسان</option></select>
-  <button class="btn" style="margin-top:18px" onclick="enter('quick')">بازی سریع (عمومی)</button>
-  <button class="btn sec" style="margin-top:8px" onclick="enter('create')">ساخت بازی خصوصی</button>
-  <label class="lbl">ورود با کد بازی</label>
+  <label class="lbl">اسم تو</label>
+  <input id="nm" placeholder="اسمت را بنویس" maxlength="20">
+  <button class="btn" style="margin-top:18px" onclick="enter('create')">ساخت اتاق عاشقانه 💌</button>
+  <label class="lbl">عشقت اتاق ساخته؟ کدش را وارد کن</label>
   <div class="two"><input id="rc" maxlength="8" placeholder="کد بازی"><button class="btn sec" style="width:auto" onclick="enter('join')">ورود</button></div>
   <div class="err" id="err"></div>
-  <details><summary>جدول برترین بازیکنان</summary><ol id="lb"><li>در حال دریافت...</li></ol></details>
   <details><summary>راهنما و قوانین</summary><ul>
-    <li>هر بازی حداکثر چهار کاربر واقعی دارد و صندلی‌های خالی توسط ربات بازی می‌شود.</li>
-    <li>برای خارج کردن مهره از پایگاه، عدد ۶ لازم است و آوردن ۶ یک نوبت اضافه می‌دهد.</li>
-    <li>قرار گرفتن روی مهره حریف آن را به پایگاه بازمی‌گرداند؛ مهره‌ای که روی خانه شروع خودش باشد قابل زدن نیست.</li>
-    <li>برنده کسی است که زودتر هر چهار مهره خود را به خانه‌های مقصد برساند.</li>
-    <li>«بازی سریع» شما را به یک بازی عمومی می‌برد و «بازی خصوصی» کدی می‌سازد که می‌توانید برای دیگران ارسال کنید.</li>
+    <li>این بازی فقط دو نفره است: یکی از شما اتاق می‌سازد و لینک را برای دیگری می‌فرستد.</li>
+    <li>برای بیرون آوردن مهره از پایگاه، عدد ۶ لازم است و آوردن ۶ یک نوبت اضافه می‌دهد.</li>
+    <li>قرار گرفتن روی مهره حریف آن را به پایگاه برمی‌گرداند؛ مهره‌ای که روی خانه شروع خودش باشد قابل زدن نیست.</li>
+    <li>هر کس زودتر هر چهار مهره‌اش را به خانه‌های مقصد برساند برنده است (و بازنده یک بوسه بدهکار می‌شود 😘).</li>
   </ul></details>
 </div>
 
 <div id="game" hidden>
-  <div id="bar"><span>کد بازی: <b id="rcode"></b></span><span><button onclick="copyLink()">کپی لینک</button><button id="snd" onclick="toggleSnd()"></button><button id="rt" onclick="toggleRot()"></button><button id="xb" onclick="xclick()"></button></span></div>
+  <div id="bar"><span>کد بازی: <b id="rcode"></b></span><span><button onclick="copyLink()">ارسال دعوت 💌</button><button id="snd" onclick="toggleSnd()"></button><button id="rt" onclick="toggleRot()"></button><button id="xb" onclick="xclick()"></button></span></div>
   <div class="pl" id="pl"></div>
-  <div id="tm" class="st" style="min-height:0;font-size:12px;opacity:.8;margin:0"></div>
-  <div id="st0" class="st"></div>
+    <div id="st0" class="st"></div>
   <div id="board"><button id="dbtn" onclick="roll()"><div id="die"></div></button></div>
   <div id="st1" class="st"></div>
-  <button id="back" class="lnk" onclick="leave()" hidden>بازگشت به صفحه ورود</button>
+  <button id="back" class="lnk" onclick="leave()" hidden>بازگشت</button>
   <div id="chat">
     <div id="msgs"></div>
     <div class="row">
-      <input id="ci" placeholder="پیام خود را بنویسید" maxlength="200" oninput="upd()" onkeydown="if(event.key=='Enter')say()">
+      <input id="ci" placeholder="یک پیام عاشقانه بنویس 💬" maxlength="200" oninput="upd()" onkeydown="if(event.key=='Enter')say()">
       <button id="sb" class="btn" onclick="say()" disabled>ارسال</button>
     </div>
   </div>
 </div>
 <div id="toast" hidden></div>
-<div id="win" hidden><div id="wm"></div><button class="btn" onclick="ws.send(JSON.stringify({t:'reset'}))">بازی جدید</button></div>
+<div id="win" hidden><div id="wm"></div><button class="btn" onclick="ws.send(JSON.stringify({t:'reset'}))">یک دور دیگر 💕</button></div>
 
 <script>
 const DENSE=[];
@@ -150,7 +166,7 @@ const T=(()=>{
 const H=[[[1,5],[2,5],[3,5],[4,5]],[[5,1],[5,2],[5,3],[5,4]],[[9,5],[8,5],[7,5],[6,5]],[[5,9],[5,8],[5,7],[5,6]]];
 const B=[[[1,1],[2,1],[1,2],[2,2]],[[8,1],[9,1],[8,2],[9,2]],[[8,8],[9,8],[8,9],[9,9]],[[1,8],[2,8],[1,9],[2,9]]];
 const Q=[[0,0],[7,0],[7,7],[0,7]];
-const COL=['#ef4444','#22c55e','#eab308','#3b82f6'], CN=['قرمز','سبز','زرد','آبی'];
+const COL=['#e11d48','#fda4af','#9333ea','#fbcfe8'], CN=['سرخ','','بنفش',''], ACT=[0,2];
 const PAT={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const u=100/11, $=id=>document.getElementById(id);
 let ws,me,S,PC=[],built=false,myId,myName,rolling=false,face=1,prevDice=0;
@@ -172,6 +188,7 @@ function mk(cls,x,y,w=1,h=1){
 function cell(x,y,bg,m=.04){ const e=mk('cell',x+m,y+m,1-2*m,1-2*m); e.style.background=bg; return e; }
 function build(){
   Q.forEach(([x,y],p)=>{
+    if(!ACT.includes(p)){ mk('q',x,y,4,4).style.background='#ffe4e6'; mk('pad hrt',x+.5,y+.5,3,3).textContent='♥'; return; }
     mk('q',x,y,4,4).style.background=COL[p];
     mk('pad',x+.5,y+.5,3,3);
     B[p].forEach(([a,b])=>{ mk('slot',a+.12,b+.12,.76,.76).style.background=COL[p]; });
@@ -182,13 +199,14 @@ function build(){
   pa.setAttribute('fill','none'); pa.setAttribute('stroke','#cbd5e1'); pa.setAttribute('stroke-opacity','.6');
   pa.setAttribute('stroke-width','.95'); pa.setAttribute('stroke-linejoin','round');
   sv.append(pa); $('board').append(sv);
-  T.forEach(([x,y],k)=>cell(x,y,k%10==0?COL[k/10]:'#fff',.1));
-  H.forEach((h,p)=>h.forEach(([x,y])=>cell(x,y,COL[p],.1)));
+  T.forEach(([x,y],k)=>cell(x,y,k%10==0?(ACT.includes(k/10)?COL[k/10]:'#fecdd3'):'#fff',.1));
+  H.forEach((h,p)=>ACT.includes(p)&&h.forEach(([x,y])=>cell(x,y,COL[p],.1)));
   for(let k=0;k<16;k++){
     const e=mk('pc',0,0), i=document.createElement('i'); e.style.setProperty('--c',COL[k>>2]); e.append(i);
-    e.onclick=()=>pick(k); PC.push(e);
+    e.onclick=()=>pick(k); if(!ACT.includes(k>>2)) e.style.display='none'; PC.push(e);
   }
-  for(let p=0;p<4;p++){ const d=document.createElement('div'); d.className='pn'; d.id='p'+p; d.style.setProperty('--c',COL[p]); $('pl').append(d); }
+  mk('ctr hrt',3.7,3.7,3.6,3.6).textContent='♥';
+  for(let p of ACT){ const d=document.createElement('div'); d.className='pn'; d.id='p'+p; d.style.setProperty('--c',COL[p]); $('pl').append(d); }
   $('die').innerHTML='<span></span>'.repeat(9); showDie(1);
   built=true;
 }
@@ -211,7 +229,7 @@ function say(){
   const v=$('ci').value.trim(); if(!v) return;
   ws.send(JSON.stringify({t:'chat',text:v})); $('ci').value=''; upd();
 }
-let dlAt=0,wasMine=false,rot=ls.get('rot')!='0',JP=null,room=null,myColor=+ls.get('color')||0,prevP=null,prevWin=false,mute=ls.get('mute')=='1',AC;
+let dlAt=0,wasMine=false,rot=ls.get('rot')!='0',JP=null,room=null,prevP=null,prevWin=false,mute=ls.get('mute')=='1',AC;
 const ss={get:k=>{try{return sessionStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}},del:k=>{try{sessionStorage.removeItem(k)}catch{}}};
 function beep(f,d=.08,t=0){
   if(mute) return;
@@ -230,25 +248,24 @@ function copyLink(){
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('لینک بازی کپی شد.'),()=>toast('کد بازی: '+room));
 }
 function leave(){ ss.del('room'); JP=null; location.href=location.pathname; }
-function xclick(){ if(!S.started) ws.send(JSON.stringify({t:'start'})); else leave(); }
+function xclick(){ if(!S.started&&S.n<2){ toast('صبر کن تا عشقت هم وارد بازی شود 💕'); return; } if(!S.started) ws.send(JSON.stringify({t:'start'})); else leave(); }
 function toggleRot(){ rot=!rot; ls.set('rot',rot?'1':'0'); extra(); }
 function extra(){
   const ang=(3-me)*90;
-  $('board').style.transform=rot?'rotate('+ang+'deg)':''; $('dbtn').style.transform=rot?'rotate('+(-ang)+'deg)':'';
+  $('board').style.setProperty('--ur',rot?(-ang)+'deg':'0deg'); $('board').style.transform=rot?'rotate('+ang+'deg)':''; $('dbtn').style.transform=rot?'rotate('+(-ang)+'deg)':'';
   $('rt').textContent=rot?'چرخش: روشن':'چرخش: خاموش';
-  const x=$('xb'); x.className=S.started?'ex':'go'; x.textContent=S.started?'خروج':'شروع';
+  const x=$('xb'); x.className=S.started?'ex':'go'; x.textContent=S.started?'خروج':'شروع 💖';
   $('back').hidden=S.started;
   const mt=S.started&&S.win<0&&S.turn==me;
   if(mt&&!wasMine){ beep(660,.12); try{ navigator.vibrate&&navigator.vibrate(150); }catch{} }
-  wasMine=mt; document.title=(mt?'● نوبت شماست — ':'')+'منچ آنلاین';
+  wasMine=mt; document.title=(mt?'💕 نوبت توست — ':'')+'منچ عاشقانه';
 }
-setInterval(()=>{ if(!S) return; $('tm').textContent=dlAt&&S.started&&S.win<0 ? 'زمان باقی‌مانده نوبت: '+Math.max(0,Math.ceil((dlAt-Date.now())/1000))+' ثانیه' : ''; },500);
 function enter(mode){
   const n=$('nm').value.trim(), code=$('rc').value.trim().toUpperCase();
-  if(!n){ $('err').textContent='لطفاً نام کاربری را وارد کنید.'; return; }
-  if(mode=='join'&&!code){ $('err').textContent='لطفاً کد بازی را وارد کنید.'; return; }
-  myName=n; ls.set('name',n); ls.set('color',myColor);
-  JP={mode,code,diff:$('df').value}; $('err').textContent='در حال اتصال به سرور...'; connect();
+  if(!n){ $('err').textContent='لطفاً اسمت را وارد کن.'; return; }
+  if(mode=='join'&&!code){ $('err').textContent='لطفاً کد بازی را وارد کن.'; return; }
+  myName=n; ls.set('name',n);
+  JP={mode,code,diff:'normal'}; $('err').textContent='در حال اتصال...'; connect();
 }
 function connect(){
   ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host);
@@ -269,7 +286,7 @@ function chat(list){
   box.innerHTML='';
   list.forEach(c=>{
     const d=document.createElement('div'), b=document.createElement('b');
-    d.className='m'+(c.f==me?' me':''); b.textContent=c.n; b.style.color=c.f==me?'#bfdbfe':COL[c.f];
+    d.className='m'+(c.f==me?' me':''); b.textContent=c.n; b.style.color=c.f==me?'#fbcfe8':COL[c.f];
     d.append(b,document.createTextNode(c.text)); box.append(d);
   });
   if(atEnd) box.scrollTop=box.scrollHeight;
@@ -281,10 +298,10 @@ function draw(){
     e.style.left=x*u+'%'; e.style.top=y*u+'%';
     e.classList.toggle('go',!!(S.turn==me&&p==me&&S.dice&&S.win<0&&canMove(p,i,S.dice)!=null));
   });
-  for(let p=0;p<4;p++){
+  for(let p of ACT){
     const el=$('p'+p), sm=document.createElement('small');
-    el.textContent=S.names[p]+(me==p?' (شما)':''); el.style.borderColor=COL[p]+(S.started&&S.turn==p&&S.win<0?'':'44');
-    sm.textContent=S.bots[p]?'ربات':'برد '+S.stats[p][0]+' · باخت '+S.stats[p][1]; el.append(sm);
+    el.textContent=S.names[p]+(me==p?' (تو)':''); el.style.borderColor=COL[p]+(S.started&&S.turn==p&&S.win<0?'':'44');
+    sm.textContent=S.bots[p]?'آفلاین':'برد '+S.stats[p][0]; el.append(sm);
     el.classList.toggle('on',S.started&&S.turn==p&&S.win<0);
   }
   if(S.dice){ if(!prevDice&&S.turn!=me) animateRoll(); setFace(S.dice); }
@@ -292,19 +309,17 @@ function draw(){
   const mine=S.started&&S.turn==me&&!S.dice&&S.win<0;
   $('dbtn').disabled=!mine; $('dbtn').classList.toggle('rdy',mine);
   const who=S.names[S.turn];
-  $('st0').textContent = S.started&&S.win<0&&S.turn!=me ? (S.dice ? who+' عدد '+S.dice+' را آورد.' : 'نوبت «'+who+'» است.') : '';
-  $('st1').textContent = !S.started ? 'برای شروع بازی، دکمه سبز «شروع» را بزنید؛ پس از آن ربات‌ها به‌صورت خودکار تاس می‌اندازند.' : S.win<0&&S.turn==me ? (S.dice ? 'عدد '+S.dice+' آمد؛ یک مهره را انتخاب کنید.' : 'نوبت شماست؛ تاس را بیندازید.') : 'رنگ شما: '+CN[me];
-  $('win').hidden=S.win<0;
+  $('st0').textContent = S.started&&S.win<0&&S.turn!=me ? (S.dice ? who+' عدد '+S.dice+' را آورد.' : 'نوبت «'+who+'» است 💕') : '';
+  $('st1').textContent = !S.started ? (S.n<2 ? 'لینک را با دکمه «ارسال دعوت» برای عشقت بفرست تا وارد شود 💌' : 'هر دوی شما حاضرید؛ دکمه «شروع» را بزن 💖') : S.win<0&&S.turn==me ? (S.dice ? 'عدد '+S.dice+' آمد؛ یک مهره را انتخاب کن.' : 'نوبت توست عزیزم؛ تاس را بینداز 🎲') : 'رنگ تو: '+CN[me]+' ♥';
+  $('win').hidden=S.win<0; $('wm').style.whiteSpace='pre-line';
   extra();
-  if(S.win>=0) $('wm').textContent = S.win==me ? 'شما برنده بازی شدید.' : S.names[S.win]+' برنده بازی شد.';
+  if(S.win>=0) $('wm').textContent = S.win==me ? 'تبریک عشقم، تو برنده شدی! 🏆💖' : S.names[S.win]+' برنده شد 🏆\nولی عشق شما همیشه برنده است 💕';
 }
 setInterval(()=>{ if(ws&&ws.readyState==1) ws.send('{"t":"ping"}'); },25000);
+for(let i=0;i<16;i++){ const h=document.createElement('span'); h.textContent=['♥','💕','💗','♡'][i%4]; h.style.cssText='left:'+(i*6.5+Math.random()*4)+'%;font-size:'+(14+Math.random()*22)+'px;color:#fb7185;animation-duration:'+(9+Math.random()*10)+'s;animation-delay:-'+Math.random()*12+'s'; $('fl').append(h); }
 myId=ls.get('id')||(ls.set('id',myId=Math.random().toString(36).slice(2)+Date.now().toString(36)),myId);
 myName=ls.get('name')||''; $('nm').value=myName;
 { const rq=new URLSearchParams(location.search).get('r'); if(rq) $('rc').value=rq.toUpperCase(); }
 $('ls').textContent='آمار شما: برد '+(+ls.get('w')||0)+' · باخت '+(+ls.get('l')||0);
-COL.forEach((c,i)=>{ const b=document.createElement('button'); b.className='sw'+(i==myColor?' sel':''); b.style.background=c; b.title=CN[i];
-  b.onclick=()=>{ myColor=i; [...$('sws').children].forEach((x,j)=>x.classList.toggle('sel',j==i)); }; $('sws').append(b); });
-fetch('/lb').then(r=>r.json()).then(a=>{ const o=$('lb'); o.innerHTML=''; (a.length?a:[{n:'هنوز بازیکنی ثبت نشده است.'}]).forEach(e=>{ const li=document.createElement('li'); li.textContent=e.w!=null?e.n+' — برد '+e.w+' · باخت '+e.l:e.n; o.append(li); }); }).catch(()=>{});
 { const sr=ss.get('room'); if(myName&&sr){ JP={mode:'join',code:sr,re:1}; connect(); } else $('lobby').hidden=false; }
 </script></body></html>
