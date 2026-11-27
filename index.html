@@ -102,7 +102,7 @@ input{background:#3b0f26;border-color:#9f1239}
 </style></head><body>
 <div class="fl" id="fl"></div>
 <h1>منچ عاشقانه 💕</h1>
-<p class="sub" style="margin:0 0 4px">فقط برای من و تو · v3</p>
+<p class="sub" style="margin:0 0 4px">فقط برای من و تو</p>
 
 <div id="lobby" class="card" hidden>
   <div style="font-size:20px;font-weight:700">دنیای کوچک ما دو نفر 💞</div>
@@ -272,13 +272,13 @@ function connect(){
   let opened=false;
   try{ ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host); }catch(x){ dbg('خطا در ساخت اتصال: '+x.message); return; }
   const myWs=ws;
-  setTimeout(()=>{ if(!built&&myWs===ws) dbg('نسخه v3 | اتصال باز شد: '+(opened?'بله':'خیر')+' | پاسخ سرور: '+(got?'بله':'خیر')+' | '+location.host); },8000);
+  setTimeout(()=>{ if(!built&&myWs===ws) dbg('اتصال باز شد: '+(opened?'بله':'خیر')+' | پاسخ سرور: '+(got?'بله':'خیر')+' | '+location.host); },8000);
   let got=false;
   ws.addEventListener('open',()=>{ opened=true; dbg('اتصال باز شد؛ منتظر پاسخ سرور...'); });
   ws.addEventListener('message',()=>{ got=true; });
   ws.addEventListener('close',ev=>{ if(!built) dbg('اتصال بسته شد (کد '+ev.code+')؛ تلاش مجدد...'); });
   ws.addEventListener('error',()=>dbg('خطای اتصال WebSocket؛ در حال تلاش مجدد...'));
-  ws.onopen=()=>ws.send(JSON.stringify({t:'join',id:myId,name:myName,c:myColor,w:+ls.get('w')||0,l:+ls.get('l')||0,...JP}));
+  ws.onopen=()=>ws.send(JSON.stringify({t:'join',id:myId,name:myName,w:+ls.get('w')||0,l:+ls.get('l')||0,...JP}));
   ws.onmessage=e=>{ try{ onMsg(e); }catch(x){ dbg('خطای برنامه: '+x.message); console.error(x); } };
   function onMsg(e){
     const m=JSON.parse(e.data);
