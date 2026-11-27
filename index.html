@@ -99,6 +99,12 @@ input{background:#3b0f26;border-color:#9f1239}
 .fl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
 .fl span{position:absolute;bottom:-40px;opacity:0;animation:fl linear infinite}
 @keyframes fl{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.45}100%{transform:translateY(-110vh) scale(1.2);opacity:0}}
+.cpl{border-radius:18%;overflow:hidden;border:3px solid #fff;box-shadow:0 0 16px #f43f5e99;background:#ffe4e6;transform:rotate(var(--ur,0deg));pointer-events:none}
+.cpl img{width:100%;height:100%;object-fit:cover;display:block}
+#emo{display:none;flex-wrap:wrap;gap:2px;max-height:112px;overflow-y:auto;margin-top:8px;padding:6px;background:#3b0f26;border:1px solid #9f1239;border-radius:12px;justify-content:center}
+#emo.open{display:flex}
+#emo button{background:none;border:0;font-size:24px;padding:3px 5px;cursor:pointer;line-height:1}
+#emo button:active{transform:scale(1.3)}
 </style></head><body>
 <div class="fl" id="fl"></div>
 <h1>منچ عاشقانه 💕</h1>
@@ -130,7 +136,9 @@ input{background:#3b0f26;border-color:#9f1239}
   <button id="back" class="lnk" onclick="leave()" hidden>بازگشت</button>
   <div id="chat">
     <div id="msgs"></div>
+    <div id="emo"></div>
     <div class="row">
+      <button id="eb" class="btn sec" style="width:auto;padding:0 12px;font-size:20px" onclick="$('emo').classList.toggle('open')">😊</button>
       <input id="ci" placeholder="یک پیام عاشقانه بنویس 💬" maxlength="200" oninput="upd()" onkeydown="if(event.key=='Enter')say()">
       <button id="sb" class="btn" onclick="say()" disabled>ارسال</button>
     </div>
@@ -188,7 +196,8 @@ function mk(cls,x,y,w=1,h=1){
 function cell(x,y,bg,m=.04){ const e=mk('cell',x+m,y+m,1-2*m,1-2*m); e.style.background=bg; return e; }
 function build(){
   Q.forEach(([x,y],p)=>{
-    if(!ACT.includes(p)){ mk('q',x,y,4,4).style.background='#ffe4e6'; mk('pad hrt',x+.5,y+.5,3,3).textContent='♥'; return; }
+    if(!ACT.includes(p)){ mk('q',x,y,4,4).style.background='#ffe4e6'; const w=mk('cpl',x+.3,y+.3,3.4,3.4), im=document.createElement('img'); im.src='/couple'; im.alt='';
+      im.onerror=()=>{ w.className='pad hrt'; w.textContent='♥'; }; w.append(im); return; }
     mk('q',x,y,4,4).style.background=COL[p];
     mk('pad',x+.5,y+.5,3,3);
     B[p].forEach(([a,b])=>{ mk('slot',a+.12,b+.12,.76,.76).style.background=COL[p]; });
@@ -224,8 +233,14 @@ function pick(k){
   if(p==me&&S.turn==me&&S.dice&&canMove(p,i,S.dice)!=null) ws.send(JSON.stringify({t:'move',i}));
 }
 function roll(){ animateRoll(); ws.send(JSON.stringify({t:'roll'})); }
+const EMO='❤️ 💕 💖 💗 💓 💞 💘 💝 😍 🥰 😘 😚 😻 🤗 😊 🥹 😇 😉 😋 😜 🤭 😳 🥺 😢 😭 😂 🤣 😎 🤩 😴 🙈 💋 🌹 🌷 🌸 💐 🎁 🍫 🍰 🍷 🥂 ☕ 🌙 ⭐ ✨ 🔥 🎉 🏆 🎲 👏 🙌 💪 👍 🫶 🤝 💍 💑 👩‍❤️‍👨 💏 🧸 🕊️ 🌈 😈 🤞 😅 😏 🫂'.split(' ');
+EMO.forEach(e=>{ const b=document.createElement('button'); b.textContent=e; b.type='button';
+  b.onclick=()=>{ const i=$('ci'), a=i.selectionStart??i.value.length, z=i.selectionEnd??a;
+    if(i.value.length+e.length>200) return;
+    i.value=i.value.slice(0,a)+e+i.value.slice(z); i.focus(); i.setSelectionRange(a+e.length,a+e.length); upd(); };
+  $('emo').append(b); });
 function upd(){ const ok=!!$('ci').value.trim(); $('sb').disabled=!ok; $('sb').classList.toggle('on',ok); }
-function say(){
+function say(){ $('emo').classList.remove('open');
   const v=$('ci').value.trim(); if(!v) return;
   ws.send(JSON.stringify({t:'chat',text:v})); $('ci').value=''; upd();
 }

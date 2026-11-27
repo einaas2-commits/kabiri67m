@@ -4,6 +4,12 @@ const { WebSocketServer } = require('ws');
 const html = fs.readFileSync(__dirname + '/index.html');
 const srv = http.createServer((q, r) => {
   if (q.url.startsWith('/ping')) { r.writeHead(200); return r.end('ok'); }
+  if (q.url.startsWith('/couple')) { // عکس دو نفره: فایل couple.jpg (یا png / jpeg / webp) کنار server.js
+    const T = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+    for (const e in T) { const f = __dirname + '/couple.' + e;
+      if (fs.existsSync(f)) { r.writeHead(200, { 'Content-Type': T[e], 'Cache-Control': 'public, max-age=3600' }); return r.end(fs.readFileSync(f)); } }
+    r.writeHead(404); return r.end();
+  }
   r.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   r.end(html);
 });
